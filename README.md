@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Release](https://img.shields.io/badge/version-v0.1.5-blue.svg)](https://github.com/studio2201/canary/releases)
+[![Release](https://img.shields.io/badge/version-v0.1.6-blue.svg)](https://github.com/studio2201/canary/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 | Security Pillar | Verification Badge |
@@ -86,7 +86,7 @@ Trigger on pull_request and push to master/main, and workflow_dispatch.
 Configure concurrency with cancel-in-progress on pull requests.
 Set permissions to contents: read, checkout with fetch-depth: 0, run studio2201/studio2201@master with tools: 'all' and fail-on: 'block'.
 Retain audit findings using actions/upload-artifact@v4 with if: always().
-Finally, add the Option 1 Single Suite Badge or Option 2 Governance Scorecard to README.md.
+Finally, embed the studio2201 Centered Scorecard table at the top of README.md (specs: studio2201.com/agents).
 ```
 
 ### GitHub Actions Workflow
