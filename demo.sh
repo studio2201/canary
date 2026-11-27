@@ -34,7 +34,7 @@ else
     RESET=""
 fi
 
-# 2. Binary Discovery Hierarchy (5-Tier)
+# 2. Binary Discovery Hierarchy (4-Tier)
 resolve_binary() {
     local tool="$1"
     # Tier 1: STUDIO2201_BIN_DIR override
@@ -45,25 +45,18 @@ resolve_binary() {
     fi
     # Tier 2: Sibling directory release build
     local rel_build
-    rel_build="${SCRIPT_DIR}/../studio2201/${tool}/target/release/${tool}"
+    rel_build="${SCRIPT_DIR}/../${tool}/target/release/${tool}"
     if [ -x "$rel_build" ]; then
         echo "$rel_build"
         return 0
     fi
-    # Tier 3: Absolute local repo release build fallback
-    local abs_build
-    abs_build="/home/jeryd/Projects/studio2201/${tool}/target/release/${tool}"
-    if [ -x "$abs_build" ]; then
-        echo "$abs_build"
-        return 0
-    fi
-    # Tier 4: User local bin directory (~/.local/bin)
+    # Tier 3: User local bin directory (~/.local/bin)
     local user_bin="${XDG_BIN_HOME:-$HOME/.local/bin}/${tool}"
     if [ -x "$user_bin" ]; then
         echo "$user_bin"
         return 0
     fi
-    # Tier 5: System PATH lookup
+    # Tier 4: System PATH lookup
     if command -v "$tool" >/dev/null 2>&1; then
         command -v "$tool"
         return 0
@@ -86,7 +79,7 @@ for t in "${TOOLS[@]}"; do
 done
 
 if [ "$missing_tools" -gt 0 ]; then
-    echo "Install via studio2201.com/install.sh or build via cargo." >&2
+    echo "Install from GitHub Releases (https://github.com/studio2201) or build via cargo." >&2
     exit 1
 fi
 
